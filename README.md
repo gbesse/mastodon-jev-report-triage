@@ -25,3 +25,12 @@ Mastodon envía `report.created` por webhook con `X-Hub-Signature: sha256=…`. 
 Consulte `GET /decisions` con `Authorization: Bearer <token>`. Demostración: `python3 app.py --demo`. Pruebas: `python3 -m unittest discover -s tests -v`. La API Jev se probó con datos sintéticos; no se conectó un servidor Mastodon real. [Documentación de webhooks](https://docs.joinmastodon.org/admin/webhooks/).
 
 MIT. Tag: `v0.1.0`.
+
+
+## Mise à jour / Update / Actualización
+
+L’indicateur de troncature couvre aussi les extraits individuels de règles et publications.
+
+Report truncation when an individual rule or post excerpt is clipped.
+
+Indicar truncamiento cuando se recorta una regla o publicación individual.
