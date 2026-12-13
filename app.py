@@ -67,10 +67,13 @@ def adapt(payload):
             raise InputError("invalid_rule")
         rule_texts.append(rule["text"][:300])
     post_texts = []
+    clipped = any(len(rule["text"]) > 300 for rule in rules[:10])
     for status in statuses[:10]:
         if not isinstance(status, dict) or not isinstance(status.get("content"), str):
             raise InputError("invalid_status")
-        post_texts.append(html_text(status["content"])[:1200])
+        clean = html_text(status["content"])
+        clipped |= len(clean) > 1200
+        post_texts.append(clean[:1200])
     text = (
         "Report category: "
         + category
@@ -89,7 +92,7 @@ def adapt(payload):
         {
             "report_id": report_id,
             "category": category,
-            "truncated": len(rules) > 10 or len(statuses) > 10,
+            "truncated": clipped or len(rules) > 10 or len(statuses) > 10,
         },
     )
 
